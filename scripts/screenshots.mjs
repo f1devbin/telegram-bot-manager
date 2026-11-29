@@ -3,7 +3,7 @@
 // Requires Playwright with Chromium (not a project dependency).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, resolve, sep } from 'node:path';
+import { extname, join, resolve as pathResolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPlaywright } from './playwright.mjs';
 
@@ -91,7 +91,7 @@ function serve() {
   return new Promise((resolve) => {
     const server = createServer(async (req, res) => {
       const pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-      let file = resolve(DIST, '.' + pathname);
+      let file = pathResolve(DIST, '.' + pathname);
       if (file !== DIST && !file.startsWith(DIST + sep)) {
         res.writeHead(404);
         res.end('not found');
