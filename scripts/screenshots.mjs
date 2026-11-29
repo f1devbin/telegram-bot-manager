@@ -7,7 +7,7 @@ import { extname, join, resolve as pathResolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPlaywright } from './playwright.mjs';
 
-const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 const SHOTS = fileURLToPath(new URL('../docs/screenshots/', import.meta.url));
 const TAKE_SHOTS = !process.argv.includes('--no-shots');
 const TOKEN = '123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw0';
