@@ -362,7 +362,9 @@
       "allows_users_to_create_topics": "Usuários criam tópicos",
       "supports_guest_queries": "Modo convidado",
       "supports_join_request_queries": "Consultas de pedidos de entrada",
-      "can_manage_bots": "Pode gerenciar outros bots"
+      "can_manage_bots": "Pode gerenciar outros bots",
+      "needs_inline_query_location": "Solicita localização em consultas inline",
+      "has_topic_sidebar": "Mostra barra lateral de tópicos"
     },
     "webhook": {
       "statusPolling": "Não configurado",

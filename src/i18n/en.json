@@ -362,7 +362,9 @@
       "allows_users_to_create_topics": "Users can create topics",
       "supports_guest_queries": "Guest mode",
       "supports_join_request_queries": "Join request queries",
-      "can_manage_bots": "Can manage other bots"
+      "can_manage_bots": "Can manage other bots",
+      "needs_inline_query_location": "Needs inline query location",
+      "has_topic_sidebar": "Shows topic sidebar"
     },
     "webhook": {
       "statusPolling": "Not set",

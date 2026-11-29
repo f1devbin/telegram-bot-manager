@@ -1,5 +1,5 @@
 // Telegram Bot API reference data. Keep in sync with https://core.telegram.org/bots/api
-export const BOT_API_VERSION = '10.4';
+export const BOT_API_VERSION = '10.5';
 
 export const DEFAULT_API_BASE = 'https://api.telegram.org';
 
@@ -109,6 +109,8 @@ export const ME_FLAGS = [
   'supports_guest_queries',
   'supports_join_request_queries',
   'can_manage_bots',
+  'needs_inline_query_location',
+  'has_topic_sidebar',
 ];
 
 export const COMMAND_SCOPES = [

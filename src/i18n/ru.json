@@ -362,7 +362,9 @@
       "allows_users_to_create_topics": "Пользователи создают темы",
       "supports_guest_queries": "Гостевой режим",
       "supports_join_request_queries": "Обработка заявок на вступление",
-      "can_manage_bots": "Может управлять другими ботами"
+      "can_manage_bots": "Может управлять другими ботами",
+      "needs_inline_query_location": "Запрашивает геолокацию в inline-запросах",
+      "has_topic_sidebar": "Показывает сайдбар тем"
     },
     "webhook": {
       "statusPolling": "Не установлен",
