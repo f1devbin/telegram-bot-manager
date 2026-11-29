@@ -89,6 +89,53 @@ export function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+// Allowlist HTML sanitizer for locale-provided rich text (home.security, home.faq, guide bodies).
+// Everything is escaped unless it is a known tag with only known, safe attributes.
+const SAFE_TAGS = new Set(['a', 'code', 'strong', 'em', 'b', 'i', 'p', 'br', 'ul', 'ol', 'li', 'details', 'summary', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'h2', 'h3', 'h4']);
+const SAFE_ATTRS = new Set(['href', 'target', 'rel']);
+
+export function sanitizeHtml(html) {
+  const s = String(html);
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    const lt = s.indexOf('<', i);
+    if (lt === -1) {
+      out += escapeHtml(s.slice(i));
+      break;
+    }
+    out += escapeHtml(s.slice(i, lt));
+    const gt = s.indexOf('>', lt);
+    if (gt === -1) {
+      out += escapeHtml(s.slice(lt));
+      break;
+    }
+    const token = s.slice(lt + 1, gt);
+    const closing = token.startsWith('/');
+    const inner = (closing ? token.slice(1) : token).trim();
+    const space = inner.search(/\s/);
+    const rawName = space === -1 ? inner : inner.slice(0, space);
+    const name = (rawName.endsWith('/') ? rawName.slice(0, -1) : rawName).toLowerCase();
+    if (SAFE_TAGS.has(name)) {
+      let attrs = '';
+      if (!closing && space !== -1) {
+        for (const m of inner.slice(space + 1).matchAll(/([a-zA-Z-]+)(?:="([^"]*)")?/g)) {
+          const attr = m[1].toLowerCase();
+          const value = m[2] ?? '';
+          if (SAFE_ATTRS.has(attr) && !/[\s<>"']/.test(value) && (attr !== 'href' || /^(https?:|\/|#)/i.test(value))) {
+            attrs += ` ${attr}="${value}"`;
+          }
+        }
+      }
+      out += closing ? `</${name}>` : `<${name}${attrs}>`;
+    } else {
+      out += escapeHtml(`<${token}>`);
+    }
+    i = gt + 1;
+  }
+  return out;
+}
+
 const stripTags = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 function lookup(ctx, path) {
@@ -179,9 +226,12 @@ function homeFragments(t, lang, root) {
   return {
     features: t.home.features.map((f) => `<article class="card feature"><h3><span class="feature-icon" aria-hidden="true">${escapeHtml(f.icon)}</span>${escapeHtml(f.title)}</h3><p>${escapeHtml(f.text)}</p></article>`).join('\n'),
     steps: t.home.steps.map((s) => `<li><strong>${escapeHtml(s.title)}</strong><span>${escapeHtml(s.text)}</span></li>`).join('\n'),
-    security: t.home.security.map((item) => `<li>${item}</li>`).join('\n'),
+    security: t.home.security.map((item) => `<li>${sanitizeHtml(item)}</li>`).join('\n'),
     guideCards: GUIDES.map((g) => `<a class="card guide-card" href="${guideHref(g)}"><strong>${escapeHtml(t.guides[g.id].short)}</strong><span>${escapeHtml(t.guides[g.id].description)}</span></a>`).join('\n'),
-    faq: t.home.faq.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><div>${f.a.startsWith('<') ? f.a : `<p>${f.a}</p>`}</div></details>`).join('\n'),
+    faq: t.home.faq.map((f) => {
+      const answer = sanitizeHtml(f.a);
+      return `<details><summary>${escapeHtml(f.q)}</summary><div>${answer.startsWith('<') ? answer : `<p>${answer}</p>`}</div></details>`;
+    }).join('\n'),
   };
 }
 
@@ -331,7 +381,7 @@ export async function build(outDir = join(ROOT, 'dist')) {
       } else {
         const related = GUIDES.filter((g) => g !== page)
           .map((g) => `<a class="card guide-card" href="${root}${lang.prefix}${g.slug}"><strong>${escapeHtml(t.guides[g.id].short)}</strong><span>${escapeHtml(t.guides[g.id].description)}</span></a>`).join('\n');
-        ctx.guide = { ...guide, tab: page.tab, body: expandSnippets(guide.body), related };
+        ctx.guide = { ...guide, tab: page.tab, body: expandSnippets(sanitizeHtml(guide.body)), related };
       }
 
       const content = render(isHome ? indexTpl : guideTpl, ctx, `${lang.code}/${page.id}`);
