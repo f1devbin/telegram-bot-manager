@@ -1,6 +1,6 @@
 import { t } from '../i18n.js';
 import { LIMITS } from '../data.js';
-import { validateLength } from '../validators.js';
+import { validateLength, validateFile } from '../validators.js';
 import {
   $, $$, toast, showError, withBusy, applyValidation, showCurl, confirmAction, radioValue, setValue, describeError,
 } from '../ui.js';
@@ -100,8 +100,11 @@ function initPhotoForm() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const file = fileInput.files[0];
-    if (!applyValidation([[fileInput, file ? null : 'file_required']])) return;
     const animated = radioValue('photo-type') === 'animated';
+    const fileError = file
+      ? validateFile(file, { maxBytes: 10 * 1024 * 1024, extensions: animated ? ['.mp4'] : ['.jpg', '.jpeg', '.png'] })
+      : 'file_required';
+    if (!applyValidation([[fileInput, fileError, { max: 10 }]])) return;
     const photo = animated
       ? { type: 'animated', animation: 'attach://profile_photo', main_frame_timestamp: Number($('#photo-frame').value) || 0 }
       : { type: 'static', photo: 'attach://profile_photo' };

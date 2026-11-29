@@ -1,7 +1,7 @@
 // Tiny static server for dist/ (local preview). Usage: node scripts/serve.mjs [port]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -19,8 +19,13 @@ const TYPES = {
 };
 
 createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://localhost').pathname)).replace(/^(\.\.[/\\])+/, '');
-  let file = join(DIST, path);
+  const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  let file = resolve(DIST, '.' + pathname);
+  if (file !== DIST && !file.startsWith(DIST + sep)) {
+    res.writeHead(403, { 'Content-Type': TYPES['.txt'] });
+    res.end('Forbidden');
+    return;
+  }
   try {
     if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
     const body = await readFile(file);

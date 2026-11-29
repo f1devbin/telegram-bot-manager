@@ -3,7 +3,7 @@
 // Requires Playwright with Chromium (not a project dependency).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPlaywright } from './playwright.mjs';
 
@@ -90,7 +90,13 @@ function createMock() {
 function serve() {
   return new Promise((resolve) => {
     const server = createServer(async (req, res) => {
-      let file = join(DIST, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+      const pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      let file = resolve(DIST, '.' + pathname);
+      if (file !== DIST && !file.startsWith(DIST + sep)) {
+        res.writeHead(404);
+        res.end('not found');
+        return;
+      }
       try {
         if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
         res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });

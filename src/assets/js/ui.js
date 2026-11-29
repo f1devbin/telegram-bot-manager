@@ -25,6 +25,7 @@ export function el(tag, attrs = {}, ...children) {
 
 export function toast(message, type = 'success', timeout = 5000) {
   const region = $('#toast-region');
+  if (!region) return;
   const node = el('div', { class: `toast toast-${type}`, role: type === 'error' ? 'alert' : 'status' }, message);
   region.append(node);
   while (region.children.length > 3) region.firstElementChild.remove();
@@ -85,6 +86,7 @@ function fieldErrorId(input) {
 
 export function setFieldError(input, message) {
   const field = input.closest('.field') ?? input.parentElement;
+  if (!field) return;
   const errorId = fieldErrorId(input);
   const describedBy = new Set((input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean));
   const node = field.querySelector('.field-error');
@@ -146,6 +148,7 @@ export function showCurl(form, requests, baseUrl) {
 export function bindCounters(root = document) {
   for (const counter of $$('[data-counter]', root)) {
     const input = document.getElementById(counter.dataset.counter);
+    if (!input) return;
     const max = Number(counter.dataset.max);
     const update = () => {
       const length = [...input.value].length;

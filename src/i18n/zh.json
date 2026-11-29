@@ -350,7 +350,9 @@
       "cmd_name": "无效命令“{value}”：只能使用 a–z、0–9 和 _，最多 {max} 个字符",
       "cmd_description": "“{value}”的描述必须为 1–256 个字符",
       "cmd_duplicate": "命令“{value}”重复",
-      "cmd_limit": "命令过多：最多 100 个。"
+      "cmd_limit": "命令过多：最多 100 个。",
+      "file_size": "文件过大（最多 {max} MB）",
+      "file_type": "不支持的文件类型"
     },
     "me": {
       "can_join_groups": "可被添加到群组",

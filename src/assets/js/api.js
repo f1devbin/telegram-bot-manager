@@ -100,12 +100,27 @@ export function createApi({ token, baseUrl = DEFAULT_API_BASE, timeout = 20000, 
   // so this only works through a proxy; skip the doomed request to keep the console clean.
   async function fetchFile(filePath) {
     if (defaultServer) throw new TelegramApiError('getFile', { network: true, description: 'Files are not CORS-enabled' });
-    const res = await fetch(fileUrl(filePath), {
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-    });
-    if (!res.ok) throw new TelegramApiError('getFile', { code: res.status, description: `HTTP ${res.status}` });
-    return res.blob();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const res = await fetch(fileUrl(filePath), {
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      if (!res.ok) throw new TelegramApiError('getFile', { code: res.status, description: `HTTP ${res.status}` });
+      return await res.blob();
+    } catch (e) {
+      if (e instanceof TelegramApiError) throw e;
+      throw new TelegramApiError('getFile', {
+        network: true,
+        timeout: e.name === 'AbortError',
+        description: e.name === 'AbortError' ? 'Timeout' : e.message,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   return { call, fetchFile, fileUrl, baseUrl: base };

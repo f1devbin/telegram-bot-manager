@@ -25,6 +25,7 @@ export function normalizeApiBase(value) {
 export function validateApiBase(value) {
   const url = parseUrl(normalizeApiBase(value));
   if (!url) return 'url_invalid';
+  if (url.username || url.password) return 'url_invalid';
   if (url.protocol === 'https:') return null;
   // Plain HTTP only for a local Bot API server: browsers block other mixed content anyway.
   if (url.protocol === 'http:' && LOCAL_HOSTS.has(url.hostname)) return null;
@@ -89,6 +90,13 @@ export function validateUserId(value) {
 
 export function validateLength(value, max) {
   return [...value].length > max ? 'too_long' : null;
+}
+
+export function validateFile(file, { maxBytes, extensions = [] } = {}) {
+  if (!file) return 'file_required';
+  if (file.size > maxBytes) return 'file_size';
+  if (extensions.length && !extensions.some((ext) => file.name.toLowerCase().endsWith(ext))) return 'file_type';
+  return null;
 }
 
 // Telegram IDs have at most 52 significant bits, so Number is safe.

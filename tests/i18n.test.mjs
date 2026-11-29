@@ -44,7 +44,7 @@ test('dynamic keys (update types, rights, flags, scopes) are translated', async 
       ...ADMIN_RIGHTS.map((r) => `rights.${r.key}`),
       ...ME_FLAGS.map((f) => `me.${f}`),
       ...COMMAND_SCOPES.flatMap((s) => [`scopes.${s.type}.label`, `scopes.${s.type}.hint`]),
-      ...['cmd_format', 'cmd_name', 'cmd_description', 'cmd_duplicate', 'cmd_limit'].map((c) => `validation.${c}`),
+      ...['cmd_format', 'cmd_name', 'cmd_description', 'cmd_duplicate', 'cmd_limit', 'file_size', 'file_type'].map((c) => `validation.${c}`),
       ...['ssl', 'dns', 'refused', 'timeout', 'http3xx', 'http4xx', 'http5xx'].map((h) => `webhook.hints.${h}`),
     ];
     assert.deepEqual(keys.filter((key) => !hasKey(key)), [], `${lang.code} is missing dynamic keys`);
