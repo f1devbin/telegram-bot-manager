@@ -350,7 +350,9 @@
       "cmd_name": "comando inválido “{value}”: apenas a–z, 0–9 e _, até {max} caracteres",
       "cmd_description": "a descrição de “{value}” deve ter de 1 a 256 caracteres",
       "cmd_duplicate": "comando duplicado “{value}”",
-      "cmd_limit": "Comandos demais: o máximo é 100."
+      "cmd_limit": "Comandos demais: o máximo é 100.",
+      "file_size": "Arquivo muito grande (máx. {max} MB)",
+      "file_type": "Tipo de arquivo não suportado"
     },
     "me": {
       "can_join_groups": "Pode ser adicionado a grupos",

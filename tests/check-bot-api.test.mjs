@@ -102,3 +102,10 @@ test('Bot API version is defined only in data.js', async () => {
     assert.ok(!JSON.stringify(locales[lang.code]).includes('{botApiVersion}'), `${lang.code} has unfilled token`);
   }
 });
+
+test('tolerates a malformed spec without throwing', async () => {
+  const spec = { version: 'Bot API 10.5', release_date: 'November 9, 2026', changelog: 'url', types: {}, methods: {} };
+  const report = await checkBotApi(spec, { now: NOW });
+  assert.equal(report.upToDate, false);
+  assert.ok(report.meFlags.removed.length > 0);
+});

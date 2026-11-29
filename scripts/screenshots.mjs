@@ -3,11 +3,11 @@
 // Requires Playwright with Chromium (not a project dependency).
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, resolve as pathResolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPlaywright } from './playwright.mjs';
 
-const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
+const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 const SHOTS = fileURLToPath(new URL('../docs/screenshots/', import.meta.url));
 const TAKE_SHOTS = !process.argv.includes('--no-shots');
 const TOKEN = '123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw0';
@@ -90,7 +90,13 @@ function createMock() {
 function serve() {
   return new Promise((resolve) => {
     const server = createServer(async (req, res) => {
-      let file = join(DIST, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+      const pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      let file = pathResolve(DIST, '.' + pathname);
+      if (file !== DIST && !file.startsWith(DIST + sep)) {
+        res.writeHead(404);
+        res.end('not found');
+        return;
+      }
       try {
         if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
         res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' });

@@ -1,7 +1,7 @@
 import { t, tp, formatDateTime, formatRelative } from '../i18n.js';
 import { UPDATE_GROUPS } from '../data.js';
 import {
-  validateWebhookUrl, validateSecretToken, validateMaxConnections, validateIpAddress, generateSecretToken,
+  validateWebhookUrl, validateSecretToken, validateMaxConnections, validateIpAddress, generateSecretToken, validateFile,
 } from '../validators.js';
 import {
   $, $$, el, toast, showError, withBusy, copyText, applyValidation, showCurl, confirmAction, radioValue, setRadio, badge,
@@ -117,19 +117,19 @@ function collectSetWebhook() {
   const custom = radioValue('wh-updates-mode') === 'custom';
   const selected = $$('#wh-updates input[name="allowed_updates"]:checked').map((box) => box.value);
 
+  const certificate = $('#wh-cert').files[0] ?? null;
   const valid = applyValidation([
     [url, validateWebhookUrl(url.value)],
     [secret, validateSecretToken(secret.value.trim())],
     [max, validateMaxConnections(max.value)],
     [ip, validateIpAddress(ip.value)],
+    [$('#wh-cert'), certificate ? validateFile(certificate, { maxBytes: 1 * 1024 * 1024, extensions: ['.pem', '.crt', '.cer', '.key'] }) : null, { max: 1 }],
   ]);
   if (!valid) return null;
   if (custom && selected.length === 0) {
     toast(t('validation.updates_empty'), 'error');
     return null;
   }
-
-  const certificate = $('#wh-cert').files[0] ?? null;
   return {
     method: 'setWebhook',
     params: {

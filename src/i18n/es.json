@@ -350,7 +350,9 @@
       "cmd_name": "comando no válido «{value}»: solo a–z, 0–9 y _, hasta {max} caracteres",
       "cmd_description": "la descripción de «{value}» debe tener entre 1 y 256 caracteres",
       "cmd_duplicate": "comando duplicado «{value}»",
-      "cmd_limit": "Demasiados comandos: el máximo es 100."
+      "cmd_limit": "Demasiados comandos: el máximo es 100.",
+      "file_size": "El archivo es demasiado grande (máx. {max} MB)",
+      "file_type": "Tipo de archivo no compatible"
     },
     "me": {
       "can_join_groups": "Se puede añadir a grupos",

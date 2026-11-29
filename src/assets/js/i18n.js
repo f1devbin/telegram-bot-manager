@@ -40,7 +40,12 @@ export function tp(key, count, vars) {
   const args = { ...vars, n: count, count };
   if (typeof value === 'string') return interpolate(value, args);
   if (typeof value !== 'object') return key;
-  const category = new Intl.PluralRules(locale).select(count);
+  let category;
+  try {
+    category = new Intl.PluralRules(locale).select(count);
+  } catch {
+    category = 'other';
+  }
   const template = value[category] ?? value.other ?? value.one;
   return typeof template === 'string' ? interpolate(template, args) : key;
 }

@@ -87,7 +87,8 @@
           <div class="field">
             <label for="wh-secret">{{t.ui.webhook.secret}}</label>
             <div class="input-group">
-              <input id="wh-secret" type="text" maxlength="256" autocomplete="off" spellcheck="false" placeholder="A-Z a-z 0-9 _ -">
+              <input id="wh-secret" type="password" maxlength="256" autocomplete="off" spellcheck="false" placeholder="A-Z a-z 0-9 _ -">
+              <button type="button" class="btn btn-ghost" data-reveal="wh-secret" aria-pressed="false">{{t.ui.common.show}}</button>
               <button type="button" class="btn btn-ghost" id="wh-secret-generate">{{t.ui.webhook.generate}}</button>
             </div>
             <p class="hint">{{t.ui.webhook.secretHint}}</p>
@@ -136,7 +137,10 @@
             <p class="hint">{{t.ui.webhook.dropHint}}</p>
             <div class="field compact">
               <label for="drop-secret">{{t.ui.webhook.dropSecret}}</label>
-              <input id="drop-secret" type="text" maxlength="256" autocomplete="off" spellcheck="false">
+              <div class="input-group">
+                <input id="drop-secret" type="password" maxlength="256" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn btn-ghost" data-reveal="drop-secret" aria-pressed="false">{{t.ui.common.show}}</button>
+              </div>
             </div>
           </div>
           <button type="submit" class="btn btn-secondary">{{t.ui.webhook.dropSubmit}}</button>

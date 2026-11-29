@@ -350,7 +350,9 @@
       "cmd_name": "invalid command “{value}”: a–z, 0–9 and _ only, up to {max} characters",
       "cmd_description": "description of “{value}” must be 1–256 characters",
       "cmd_duplicate": "duplicate command “{value}”",
-      "cmd_limit": "Too many commands: maximum is 100."
+      "cmd_limit": "Too many commands: maximum is 100.",
+      "file_size": "File is too large (max {max} MB)",
+      "file_type": "Unsupported file type"
     },
     "me": {
       "can_join_groups": "Can be added to groups",

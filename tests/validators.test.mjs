@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   validateToken, validateApiBase, normalizeApiBase, validateWebhookUrl, validateHttpsUrl,
   validateSecretToken, generateSecretToken, validateIpAddress, validateMaxConnections,
-  validateLanguageCode, validateChatId, validateUserId, validateLength, parseChatId,
+  validateLanguageCode, validateChatId, validateUserId, validateLength, parseChatId, validateFile,
 } from '../src/assets/js/validators.js';
 
 const TOKEN = '123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw0';
@@ -99,4 +99,16 @@ test('validateChatId / validateUserId / parseChatId', () => {
 test('validateLength counts code points', () => {
   assert.equal(validateLength('😀'.repeat(64), 64), null);
   assert.equal(validateLength('a'.repeat(65), 64), 'too_long');
+});
+
+test('validateApiBase rejects credentials in the URL', () => {
+  assert.equal(validateApiBase('https://user:pass@example.com'), 'url_invalid');
+  assert.equal(validateApiBase('https://example.com'), null);
+});
+
+test('validateFile checks size and extension', () => {
+  assert.equal(validateFile(null, { maxBytes: 10 }), 'file_required');
+  assert.equal(validateFile({ name: 'a.bin', size: 100 }, { maxBytes: 10 }), 'file_size');
+  assert.equal(validateFile({ name: 'a.bin', size: 5 }, { maxBytes: 10, extensions: ['.pem'] }), 'file_type');
+  assert.equal(validateFile({ name: 'a.pem', size: 5 }, { maxBytes: 10, extensions: ['.pem'] }), null);
 });
