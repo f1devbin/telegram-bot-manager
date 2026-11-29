@@ -65,6 +65,7 @@
       <button type="button" role="tab" id="tab-commands" aria-controls="panel-commands" data-tab="commands">{{t.ui.tabs.commands}}</button>
       <button type="button" role="tab" id="tab-menu" aria-controls="panel-menu" data-tab="menu">{{t.ui.tabs.menu}}</button>
       <button type="button" role="tab" id="tab-rights" aria-controls="panel-rights" data-tab="rights">{{t.ui.tabs.rights}}</button>
+      <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" data-tab="settings">{{t.ui.tabs.settings}}</button>
       <button type="button" role="tab" id="tab-dev" aria-controls="panel-dev" data-tab="dev">{{t.ui.tabs.dev}}</button>
     </div>
 
@@ -317,6 +318,22 @@
           <button type="button" class="btn btn-ghost" id="rights-none">{{t.ui.common.selectNone}}</button>
           <button type="button" class="btn btn-ghost" data-curl="rights-form">{{t.ui.common.curl}}</button>
           <button type="button" class="btn btn-ghost danger-text" id="rights-clear">{{t.ui.rights.clear}}</button>
+        </div>
+        <div class="curl-box" hidden></div>
+      </form>
+    </section>
+
+    <!-- Bot settings -->
+    <section class="card panel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+      <div class="panel-head">
+        <h2 id="settings-title">{{t.ui.settings.title}}</h2>
+      </div>
+      <p class="muted">{{t.ui.settings.intro}}</p>
+      <form id="settings-form" class="form" novalidate>
+        <div id="settings-fields"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">{{t.ui.settings.submit}}</button>
+          <button type="button" class="btn btn-ghost" data-curl="settings-form">{{t.ui.common.curl}}</button>
         </div>
         <div class="curl-box" hidden></div>
       </form>

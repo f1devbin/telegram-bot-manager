@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.0 — 2026-11-29
+
+### Added
+- New **Settings** tab backed by Bot API 10.5 `setMySettings`: inline mode, privacy and groups, forum topics, callback query mode and inline feedback share.
+
 ## 3.5.0 — 2026-11-29
 
 ### Changed

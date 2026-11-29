@@ -59,7 +59,8 @@
       "commands": "Comandos",
       "menu": "Botón de menú",
       "rights": "Permisos de admin",
-      "dev": "Desarrollador"
+      "dev": "Desarrollador",
+      "settings": "Ajustes"
     },
     "webhook": {
       "title": "Estado del webhook",
@@ -151,6 +152,11 @@
       "log": "Registro de solicitudes",
       "clearLog": "Limpiar",
       "logIntro": "Últimas 100 solicitudes. El token del bot nunca se muestra; los tokens secretos se ocultan."
+    },
+    "settings": {
+      "title": "Ajustes del bot",
+      "intro": "Cambia la configuración del bot. Solo se envían los campos que cambias.",
+      "submit": "Guardar"
     }
   },
   "home": {
@@ -531,6 +537,24 @@
       "empty": "Nada todavía.",
       "request": "Solicitud",
       "response": "Respuesta"
+    },
+    "settings": {
+      "saved": "Ajustes guardados.",
+      "noChanges": "Sin cambios.",
+      "inline": "Modo inline",
+      "inlinePlaceholder": "Placeholder de consultas inline",
+      "inlinePlaceholderHint": "Se muestra después del nombre de usuario del bot en modo inline. Vacío = placeholder predeterminado.",
+      "feedbackDenominator": "Proporción de resultados inline elegidos",
+      "feedbackDenominatorHint": "El bot recibe 1 de cada N resultados elegidos. 0 = dejar de recibirlos.",
+      "privacy": "Privacidad y grupos",
+      "commWithBots": "Comunicarse con otros bots",
+      "topics": "Temas del foro",
+      "callback": "Consultas de callback",
+      "callbackMode": "Modo de consultas de callback",
+      "callbackModeHint": "Cómo se entregan las consultas de callback de los botones en los mensajes del bot.",
+      "keepCurrent": "Mantener actual",
+      "enable": "Habilitar",
+      "disable": "Deshabilitar"
     }
   }
 }
