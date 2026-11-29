@@ -84,6 +84,12 @@ function parseDate(value) {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+function booleanFlags(spec, typeName) {
+  return (spec.types[typeName]?.fields ?? [])
+    .filter((f) => (f.types ?? []).includes('Boolean'))
+    .map((f) => f.name);
+}
+
 export async function checkBotApi(spec, { now = new Date(), maxSpecAgeDays = MAX_SPEC_AGE_DAYS } = {}) {
   const fields = (type) => (spec.types[type]?.fields ?? []).map((f) => f.name);
   const version = spec.version.replace(/^Bot API\s*/, '');
@@ -115,11 +121,14 @@ export async function checkBotApi(spec, { now = new Date(), maxSpecAgeDays = MAX
     updateTypes: diff(fields('Update').filter((f) => f !== 'update_id'), data.UPDATE_TYPES),
     adminRights: diff(fields('ChatAdministratorRights'), data.ADMIN_RIGHTS.map((r) => r.key)),
     meFlags: diff(
-      spec.types.User.fields.filter((f) => f.description.includes('Returned only in getMe')).map((f) => f.name),
+      booleanFlags(spec, spec.methods.getMe?.returns?.[0]).filter((f) => f !== 'is_bot'),
       data.ME_FLAGS,
     ),
     commandScopes: diff(
-      spec.types.BotCommandScope.subtypes.map((t) => spec.types[t].fields.find((f) => f.name === 'type').description.match(/must be (\w+)/)[1]),
+      (spec.types.BotCommandScope?.subtypes ?? []).map((t) => {
+        const field = spec.types[t]?.fields?.find((f) => f.name === 'type');
+        return field?.description?.match(/must be (\w+)/)?.[1] ?? null;
+      }).filter(Boolean),
       data.COMMAND_SCOPES.map((s) => s.type),
     ),
     botCommandFields: diff(fields('BotCommand'), BOT_COMMAND_FIELDS),

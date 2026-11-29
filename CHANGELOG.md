@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.5.0 — 2026-11-29
+
+### Changed
+- Bot API 10.5: `getMe` now returns `BotFullInfo`; existing capability flags remain available and two new boolean flags (`needs_inline_query_location`, `has_topic_sidebar`) are shown.
+- `check-bot-api.mjs` derives getMe flags from the `BotFullInfo` type and tolerates malformed scope/spec data.
+- The new 10.5 method `setMySettings` is not exposed yet (separate design decision).
+
+### Security
+- Locale-provided HTML (`home.security`, `home.faq`, guide bodies) is sanitized with an allowlist; CSP adds `worker-src`/`frame-src`/`media-src 'none'`.
+
 ## 3.4.0 — 2026-11-21
 
 ### Changed

@@ -362,7 +362,9 @@
       "allows_users_to_create_topics": "用户可创建话题",
       "supports_guest_queries": "访客模式",
       "supports_join_request_queries": "入群申请处理",
-      "can_manage_bots": "可管理其他机器人"
+      "can_manage_bots": "可管理其他机器人",
+      "needs_inline_query_location": "请求内联查询位置",
+      "has_topic_sidebar": "显示主题侧边栏"
     },
     "webhook": {
       "statusPolling": "未设置",

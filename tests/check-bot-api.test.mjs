@@ -17,7 +17,8 @@ function specFromProject() {
   const types = {
     Update: { fields: [field('update_id'), ...data.UPDATE_TYPES.map((t) => field(t))] },
     ChatAdministratorRights: { fields: data.ADMIN_RIGHTS.map((r) => field(r.key)) },
-    User: { fields: [field('id'), ...data.ME_FLAGS.map((f) => field(f, 'Optional. Returned only in getMe.'))] },
+    User: { fields: [field('id')] },
+    BotFullInfo: { fields: [{ name: 'is_bot', types: ['Boolean'] }, ...data.ME_FLAGS.map((f) => ({ name: f, types: ['Boolean'] }))] },
     BotCommandScope: { subtypes: scopeTypes },
     BotCommand: { fields: BOT_COMMAND_FIELDS.map((n) => field(n)) },
     MenuButton: { subtypes: [...MENU_BUTTON_TYPES] },
@@ -31,6 +32,7 @@ function specFromProject() {
   for (const [method, params] of Object.entries(METHOD_PARAMS)) {
     methods[method] = { fields: params.map((n) => field(n)) };
   }
+  methods.getMe.returns = ['BotFullInfo'];
   return { version: `Bot API ${data.BOT_API_VERSION}`, release_date: 'November 9, 2026', changelog: 'url', types, methods };
 }
 
