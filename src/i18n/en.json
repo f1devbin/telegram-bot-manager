@@ -59,7 +59,8 @@
       "commands": "Commands",
       "menu": "Menu button",
       "rights": "Admin rights",
-      "dev": "Developer"
+      "dev": "Developer",
+      "settings": "Settings"
     },
     "webhook": {
       "title": "Webhook status",
@@ -151,6 +152,11 @@
       "log": "Request log",
       "clearLog": "Clear",
       "logIntro": "Last 100 requests. The bot token is never shown; secret tokens are masked."
+    },
+    "settings": {
+      "title": "Bot settings",
+      "intro": "Change bot settings. Only the fields you change are sent.",
+      "submit": "Save"
     }
   },
   "home": {
@@ -531,6 +537,24 @@
       "empty": "Nothing yet.",
       "request": "Request",
       "response": "Response"
+    },
+    "settings": {
+      "saved": "Settings saved.",
+      "noChanges": "No changes.",
+      "inline": "Inline mode",
+      "inlinePlaceholder": "Inline query placeholder",
+      "inlinePlaceholderHint": "Shown after the bot's username in inline mode. Empty = default placeholder.",
+      "feedbackDenominator": "Share of chosen inline results",
+      "feedbackDenominatorHint": "The bot receives 1 out of N chosen results. 0 = stop receiving them.",
+      "privacy": "Privacy and groups",
+      "commWithBots": "Communicate with other bots",
+      "topics": "Forum topics",
+      "callback": "Callback queries",
+      "callbackMode": "Callback query mode",
+      "callbackModeHint": "How callback queries from buttons in bot messages are delivered.",
+      "keepCurrent": "Keep current",
+      "enable": "Enable",
+      "disable": "Disable"
     }
   }
 }

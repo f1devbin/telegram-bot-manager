@@ -83,6 +83,7 @@ function createMock() {
     setMyDefaultAdministratorRights: (p) => { state.rights[p.for_channels === 'true' ? 'channels' : 'groups'] = p.rights ? JSON.parse(p.rights) : {}; return ok(true); },
     setMyProfilePhoto: () => ok(true),
     removeMyProfilePhoto: () => ok(true),
+    setMySettings: (p) => { state.settings = { ...(state.settings ?? {}), ...p }; return ok(true); },
   };
   return { state, handlers };
 }
@@ -281,6 +282,18 @@ try {
     await page.check('input[name="rights-target"][value="channels"]');
     await page.waitForFunction(() => document.querySelector('#rights-grid input[value="can_post_messages"]')?.checked);
     await shot(page, 'rights.png', { fullPage: true });
+
+    // Settings
+    await page.click('#tab-settings');
+    await page.waitForSelector('#set-supports_inline_queries');
+    await page.uncheck('#set-can_join_groups');
+    await page.selectOption('#set-callback_query_mode', 'inline');
+    await page.click('#settings-form button[type="submit"]');
+    await page.waitForFunction(() => [...document.querySelectorAll('.toast')].some((t) => t.textContent.includes('Settings saved')));
+    const setSettings = mock.state.calls.find((c) => c.method === 'setMySettings');
+    assert(setSettings && setSettings.params.can_join_groups === 'false', 'setMySettings toggles sent');
+    assert(setSettings.params.callback_query_mode === 'inline', 'setMySettings callback mode sent');
+    assert(!('supports_inline_queries' in setSettings.params), 'unchanged settings not sent');
 
     // Developer
     await page.click('#tab-dev');

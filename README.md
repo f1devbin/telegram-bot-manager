@@ -22,6 +22,7 @@ A free, open-source web tool to manage a Telegram bot through the Bot API: **set
 - **Avatar**: `setMyProfilePhoto` (photo or video) and `removeMyProfilePhoto`.
 - **Menu button**: `setChatMenuButton` for commands, Web App (Mini App) or default, globally or per chat.
 - **Admin rights**: `setMyDefaultAdministratorRights` for groups **and** channels, including `can_manage_direct_messages`, `can_manage_tags` and `can_send_welcome_messages`.
+- **Bot settings**: `setMySettings` — inline mode, privacy, group joining, forum topics and callback mode.
 - **Bot info**: every `getMe` capability flag (guest mode, topics, business, Mini App…) and the Telegram Stars balance.
 - **Developer tools**: raw JSON responses, a request log and a ready-to-copy `curl` command for every action. The token and secret are replaced with `$BOT_TOKEN` / `$WEBHOOK_SECRET`.
 - 5 languages, light and dark themes, works on mobile, accessible keyboard navigation.

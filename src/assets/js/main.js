@@ -12,6 +12,7 @@ const TABS = [
   { id: 'commands', loader: () => import('./tabs/commands.js') },
   { id: 'menu', loader: () => import('./tabs/menu.js') },
   { id: 'rights', loader: () => import('./tabs/rights.js') },
+  { id: 'settings', loader: () => import('./tabs/settings.js') },
   { id: 'dev', loader: () => import('./tabs/dev.js'), alwaysReload: true },
 ];
 const LOG_LIMIT = 100;
@@ -39,6 +40,10 @@ const app = {
     app.emit('webhook');
   },
   loadAvatar: () => loadAvatar(),
+  refreshMe: async () => {
+    app.me = await app.api.call('getMe');
+    renderBot();
+  },
 };
 
 const loadedTabs = new Set();
