@@ -116,3 +116,9 @@ Issues and pull requests are welcome. Please run `npm test` before submitting.
 [MIT](LICENSE) © 2026 f1devbin.
 
 Unofficial tool. Not affiliated with or endorsed by Telegram.
+
+---
+
+## По-русски
+
+Бесплатный веб-менеджер Telegram-ботов: установка, проверка и удаление вебхуков, редактирование команд — без своего сервера.
